@@ -170,6 +170,64 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 | FT (Food-Tracker) | Google (Firebase) | Firestore | yes (closest already) |
 | TaskNotes (`tasknotes-mcp`) | **Passport v0.3.1** ✅ | Sheet in DF/Todo | done (branch, not live yet) |
 
+---
+
+## 11. v0.4 plan (not built yet)
+
+### a. Security levels (per app)
+
+| Level | What happens | Good for |
+|---|---|---|
+| 🟢 **Open** | No lock screen. Google sign-in once, then it just opens | Food Tracker |
+| 🟡 **Remember me** | Unlock once, device stays unlocked for a set time | TaskNotes, everyday apps |
+| 🔴 **Locked** | Fingerprint or passcode every time (like now) | Secrets |
+
+- Each app has a **default** level in its `theme.json` (e.g. WMM = 🔴, FT = 🟢)
+- The **user** can change it per app in Passport settings (e.g. Darren's WMM = 🟡)
+
+### b. "Remember me" token
+
+- After unlocking, the device saves a **token** with an expiry date
+- Each time the app opens: token still in date → straight in
+- **Lock now** and **Sign out** delete the token straight away
+
+### c. Private stuff always asks (hard rule)
+
+- The **hidden key** is never kept for days. Not in the token, not anywhere
+- Whatever the level, private stuff (TaskNotes Secrets, opening WMM backups) **always** asks for passcode or fingerprint
+- The **app** says what is private. **Passport** does the asking and the locking (one safe way for every app)
+
+### d. Lock all devices 🚨
+
+- Button in Passport settings: **Lock all devices**
+- Writes a "locked from" time stamp into `passport.json` in Drive
+- Every app checks it when it opens. Token older than the stamp → locked
+- Needs the device to be **online** to see the stamp. Fine, because private stuff needs Drive anyway
+- Backup if a phone is stolen: sign that phone out at myaccount.google.com (cuts Drive at once)
+- Can be pressed from **any** device: open any app, sign in, Settings → Lock all devices
+- Optional: "Change your passcode too?" → old passcode stops working on the lost phone
+
+**Getting back in after Lock all** (on each device):
+1. Open any app → lock screen
+2. Sign in with **Google** again
+3. Type the **passcode** (fingerprint not accepted for this one)
+4. New token → back to normal on that device
+
+### e. Own number pad for the passcode 🔢
+
+- Big on-screen buttons 1–9, 0, ⌫ and 👆 fingerprint, like a phone lock screen
+- **No text box**, so the phone can't pop up saved passwords. Ever
+- Typing numbers on a laptop keyboard still works
+- 6 dots fill in. Wrong code shakes + "X tries left"
+- Google sign-in is unchanged (saved passwords still fine there)
+- Mock: [mocks/pin-pad.html](mocks/pin-pad.html) (try 123456)
+
+### Build order
+
+1. Number pad (quick win, fixes the pop-up now)
+2. Security levels + Remember me token
+3. Lock all devices (add the stamp field to `passport.json` in step 2, so no app needs changing again)
+
 ## Differences (write here if an app breaks a rule, and why)
 
 - **WMM (Where's My Money Lite, v0.67 live + demo)**
@@ -186,6 +244,8 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 ## Open questions
 
 - ID format: `DF` + 6 numbers? (`DF` for everyone, or each person's initials?)
+- v0.4: how long is "Remember me"? Fixed 7 days, or pick 1 / 7 / 30 days?
+- v0.4: should a 🟡 app act 🔴 on a new device until it's been unlocked once?
 
 ## Decided
 
@@ -197,6 +257,10 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 - Each app keeps its own look; login steps are the same
 - Updates: copy + version number, pushed from one chat (apps run on GitHub Pages)
 - Fingerprint login is part of Passport (every app gets it the same way)
+- v0.4: 3 security levels, app sets the default, user can change it
+- v0.4: hidden key never kept for days; Passport (not the app) guards private stuff
+- v0.4: Lock all devices via a stamp in `passport.json`; back in with Google + passcode
+- v0.4: own number pad for the passcode (no keyboard, no saved-password pop-ups)
 
 ## Change log
 
@@ -213,3 +277,4 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 - 2 Nov 2026: v0.3.2 lock screen shows the full Drive path; v0.3.3 Sign out button
 - 2-3 Nov 2026: v0.3.4 sign out keeps the Drive permission; v0.3.5 settings on one screen
 - 8 Nov 2026: v0.3.5 merged to main. WMM Lite v0.67 (Passport lock, live + demo) merged to main. WMM tests all pass (124 node + 275 browser)
+- 28 Nov 2026: v0.4 plan: security levels, Remember me token, Lock all devices, own number pad (mock in `mocks/`)

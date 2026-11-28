@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PIN Pad Mock</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#141C1A; --text:#F1F5F3; --muted:#A3B1AC; --accent:#3DD4A7; --accentText:#0B1311;
+    --field:#0E1513; --border:#3A4743; --link:#C9D6D1; --error:#FF8A80; --tile:#1F7A5C;
+  }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
+    font-family:Manrope, system-ui, sans-serif; -webkit-tap-highlight-color:transparent; }
+  .screen { box-sizing:border-box; max-width:420px; min-height:100%; margin:0 auto;
+    padding:28px 16px 24px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .tile { width:56px; height:56px; border-radius:16px; background:var(--tile); color:#fff;
+    display:flex; align-items:center; justify-content:center; }
+  .tile svg { width:30px; height:30px; }
+  h1 { margin:0; font-size:20px; font-weight:800; }
+  .sub { margin:0; font-size:15px; color:var(--muted); }
+
+  .dots { display:flex; gap:16px; margin:22px 0 6px; }
+  .dot { width:16px; height:16px; border-radius:50%; border:2px solid var(--border); transition:all .12s; }
+  .dot.on { background:var(--accent); border-color:var(--accent); transform:scale(1.1); }
+  .dots.bad .dot { border-color:var(--error); background:transparent; }
+  .dots.bad { animation:shake .35s; }
+  .dots.good .dot { background:var(--accent); border-color:var(--accent); }
+  @keyframes shake { 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+  .msg { min-height:20px; margin:0; font-size:14px; color:var(--error); }
+  .msg.ok { color:var(--accent); }
+
+  .pad { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px 22px; margin-top:8px;
+    width:100%; max-width:300px; }
+  .key { aspect-ratio:1; border-radius:50%; border:1px solid var(--border); background:var(--field);
+    color:var(--text); font:inherit; font-size:28px; font-weight:600; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; user-select:none; touch-action:manipulation; }
+  .key:active { background:var(--border); transform:scale(.96); }
+  .key.blank { visibility:hidden; }
+  .key.icon { background:transparent; border-color:transparent; }
+  .key.icon svg { width:30px; height:30px; }
+  .key.finger { color:var(--accent); }
+
+  .links { margin-top:auto; padding-top:18px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .link { background:none; border:0; color:var(--link); font:inherit; font-size:15px;
+    text-decoration:underline; cursor:pointer; }
+  .note { font-size:12px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M12.5 8.2a2 2 0 0 0-3.4 1.3v3.6M8 11h3.5M8 13.1h4.8"/></svg></div>
+  <h1>Welcome back, Darren</h1>
+  <p class="sub">Enter your passcode</p>
+
+  <div class="dots" id="dots" aria-live="polite"></div>
+  <p class="msg" id="msg"></p>
+
+  <div class="pad" id="pad"></div>
+
+  <div class="links">
+    <button class="link" type="button">Forgot? Use a backup code</button>
+    <p class="note">Mock only · try 123456 · no keyboard, no saved-password pop-ups</p>
+  </div>
+</main>
+<script>
+  const LEN = 6, DEMO = '123456';
+  let pin = '', busy = false;
+  const dots = document.getElementById('dots'), msg = document.getElementById('msg'), pad = document.getElementById('pad');
+
+  for (let i = 0; i < LEN; i++) dots.appendChild(Object.assign(document.createElement('span'), { className:'dot' }));
+
+  const finger = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.7"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0v2a12 12 0 0 1-.8 4.3"/><path d="M5.5 9.5a6.5 6.5 0 0 1 13 0V12a15 15 0 0 1-.6 4"/><path d="M6 15.5c.3-1 .5-2.1.5-3.5"/></svg>';
+  const back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg>';
+  const keys = ['1','2','3','4','5','6','7','8','9','fp','0','del'];
+  keys.forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'key';
+    if (k === 'fp') { b.classList.add('icon','finger'); b.innerHTML = finger; b.ariaLabel = 'Use fingerprint'; b.onclick = fp; }
+    else if (k === 'del') { b.classList.add('icon'); b.innerHTML = back; b.ariaLabel = 'Delete'; b.onclick = del; }
+    else { b.textContent = k; b.onclick = () => press(k); }
+    pad.appendChild(b);
+  });
+
+  function draw() { [...dots.children].forEach((d, i) => d.classList.toggle('on', i < pin.length)); }
+  function press(n) {
+    if (busy || pin.length >= LEN) return;
+    if (navigator.vibrate) navigator.vibrate(10);
+    pin += n; msg.textContent = ''; draw();
+    if (pin.length === LEN) setTimeout(check, 150);
+  }
+  function del() { if (!busy) { pin = pin.slice(0, -1); draw(); } }
+  function check() {
+    busy = true;
+    if (pin === DEMO) {
+      dots.className = 'dots good'; msg.className = 'msg ok'; msg.textContent = 'Unlocked ✓';
+      setTimeout(reset, 1500);
+    } else {
+      dots.className = 'dots bad'; msg.className = 'msg'; msg.textContent = 'Wrong passcode. 4 tries left';
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+      setTimeout(() => { pin = ''; dots.className = 'dots'; draw(); busy = false; }, 600);
+    }
+  }
+  function reset() { pin = ''; dots.className = 'dots'; msg.className = 'msg'; msg.textContent = ''; draw(); busy = false; }
+  function fp() { msg.className = 'msg ok'; msg.textContent = '👆 Fingerprint prompt would show here'; }
+
+  // laptop: typing numbers still works, but there's no text box to autofill
+  document.addEventListener('keydown', e => {
+    if (/^[0-9]$/.test(e.key)) press(e.key);
+    else if (e.key === 'Backspace') del();
+  });
+</script>
+</body>
+</html>
