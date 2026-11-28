@@ -166,9 +166,9 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 
 | App | Login now | Data now | Moves to passport? |
 |---|---|---|---|
-| WMM Lite | **Passport v0.3.5** ✅ | phone + Drive backup | done (v0.67 on main, live + demo) |
+| WMM Lite | **Passport v0.4.0** ✅ | phone + Drive backup | done (v0.76 live + demo) |
 | FT (Food-Tracker) | Google (Firebase) | Firestore | yes (closest already) |
-| TaskNotes (`tasknotes-mcp`) | **Passport v0.3.1** ✅ | Sheet in DF/Todo | done (branch, not live yet) |
+| TaskNotes (`tasknotes-mcp`) | **Passport v0.4.0** ✅ | Sheet in DF/Todo | done (v2.01 live; /old/ look keeps v0.3.3) |
 
 ---
 
@@ -279,3 +279,4 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 - 8 Nov 2026: v0.3.5 merged to main. WMM Lite v0.67 (Passport lock, live + demo) merged to main. WMM tests all pass (124 node + 275 browser)
 - 28 Nov 2026: v0.4 plan: security levels, Remember me token, Lock all devices, own number pad (mock in `mocks/`)
 - 28 Nov 2026: v0.4.0 built: number pad on every passcode screen (no text box, no saved-password pop-ups). Theme `button` text no longer shown on the lock screen
+- 28 Nov 2026: lockout message reads "Locked: too many wrong tries…". v0.4.0 copied into WMM Lite (v0.76) and TaskNotes (v2.01), both live

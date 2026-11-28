@@ -295,7 +295,7 @@ const PassportUI = (() => {
       const ms = Passport.lockedFor(email);
       if (!ms) { clearInterval(timer); pd.lock(false); pd.say(''); return; }
       pd.lock(true);
-      pd.say(err(`Too many wrong tries. Try again in ${Math.ceil(ms / 1000)}s.`));
+      pd.say(err(`Locked: too many wrong tries. Try again in ${Math.ceil(ms / 1000)}s.`));
     };
     tick(); timer = setInterval(tick, 500);
   }
