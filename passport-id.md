@@ -213,7 +213,7 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 3. Type the **passcode** (fingerprint not accepted for this one)
 4. New token → back to normal on that device
 
-### e. Own number pad for the passcode 🔢
+### e. Own number pad for the passcode 🔢 ✅ built (v0.4.0)
 
 - Big on-screen buttons 1–9, 0, ⌫ and 👆 fingerprint, like a phone lock screen
 - **No text box**, so the phone can't pop up saved passwords. Ever
@@ -224,7 +224,7 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 
 ### Build order
 
-1. Number pad (quick win, fixes the pop-up now)
+1. Number pad ✅ v0.4.0 (lock screen, setup, new passcode, "type your passcode")
 2. Security levels + Remember me token
 3. Lock all devices (add the stamp field to `passport.json` in step 2, so no app needs changing again)
 
@@ -278,3 +278,4 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 - 2-3 Nov 2026: v0.3.4 sign out keeps the Drive permission; v0.3.5 settings on one screen
 - 8 Nov 2026: v0.3.5 merged to main. WMM Lite v0.67 (Passport lock, live + demo) merged to main. WMM tests all pass (124 node + 275 browser)
 - 28 Nov 2026: v0.4 plan: security levels, Remember me token, Lock all devices, own number pad (mock in `mocks/`)
+- 28 Nov 2026: v0.4.0 built: number pad on every passcode screen (no text box, no saved-password pop-ups). Theme `button` text no longer shown on the lock screen
