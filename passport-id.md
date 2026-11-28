@@ -179,7 +179,7 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 | Level | What happens | Good for |
 |---|---|---|
 | 🟢 **Open** | No lock screen. Google sign-in once, then it just opens | Food Tracker |
-| 🟡 **Remember me** | Unlock once, device stays unlocked for a set time | TaskNotes, everyday apps |
+| 🟡 **Remember me** | Unlock once, device stays unlocked for 7 days | TaskNotes, everyday apps |
 | 🔴 **Locked** | Fingerprint or passcode every time (like now) | Secrets |
 
 - Each app has a **default** level in its `theme.json` (e.g. WMM = 🔴, FT = 🟢)
@@ -187,7 +187,7 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 
 ### b. "Remember me" token
 
-- After unlocking, the device saves a **token** with an expiry date
+- After unlocking, the device saves a **token** that lasts **7 days** (fixed)
 - Each time the app opens: token still in date → straight in
 - **Lock now** and **Sign out** delete the token straight away
 
@@ -244,7 +244,6 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 ## Open questions
 
 - ID format: `DF` + 6 numbers? (`DF` for everyone, or each person's initials?)
-- v0.4: how long is "Remember me"? Fixed 7 days, or pick 1 / 7 / 30 days?
 - v0.4: should a 🟡 app act 🔴 on a new device until it's been unlocked once?
 
 ## Decided
@@ -260,6 +259,7 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 - v0.4: 3 security levels, app sets the default, user can change it
 - v0.4: hidden key never kept for days; Passport (not the app) guards private stuff
 - v0.4: Lock all devices via a stamp in `passport.json`; back in with Google + passcode
+- v0.4: Remember me is a fixed 7 days
 - v0.4: own number pad for the passcode (no keyboard, no saved-password pop-ups)
 
 ## Change log
