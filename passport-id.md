@@ -166,9 +166,9 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 
 | App | Login now | Data now | Moves to passport? |
 |---|---|---|---|
-| WMM Lite | **Passport v0.4.0** ✅ | phone + Drive backup | done (v0.76 live + demo) |
+| WMM Lite | **Passport v0.4.1** ✅ | phone + Drive backup | done (v0.78 live + demo, default Every time) |
 | FT (Food-Tracker) | Google (Firebase) | Firestore | yes (closest already) |
-| TaskNotes (`tasknotes-mcp`) | **Passport v0.4.0** ✅ | Sheet in DF/Todo | done (v2.01 live; /old/ look keeps v0.3.3) |
+| TaskNotes (`tasknotes-mcp`) | **Passport v0.4.1** ✅ | Sheet in DF/Todo | done (v2.02 live, default 7 days; /old/ look keeps v0.3.3) |
 
 ---
 
@@ -281,3 +281,4 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 - 28 Nov 2026: v0.4.0 built: number pad on every passcode screen (no text box, no saved-password pop-ups). Theme `button` text no longer shown on the lock screen
 - 28 Nov 2026: lockout message reads "Locked: too many wrong tries…". v0.4.0 copied into WMM Lite (v0.76) and TaskNotes (v2.01), both live
 - 28 Nov 2026: v0.4.1 built: security levels. theme.json "security" = default; Settings picker saved in passport.json (`levels`), so every device follows. 7-day token in localStorage `passport-remember-<app>` (email, at, exp), never the hidden key. Lock now / Sign out delete it. Token checks `lockAllAt` ready for Lock all devices. "Open" hides Lock now
+- 28 Nov 2026: v0.4.1 copied into WMM (v0.78: 5-min idle lock only on Every time) and TaskNotes (v2.02: default 7 days, old stay-open-forever removed). Both live
