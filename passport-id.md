@@ -228,6 +228,21 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 2. Security levels + Remember me token ✅ v0.4.1 (Settings → "Ask for passcode": Open | 7 days | Every time)
 3. Lock all devices (add the stamp field to `passport.json` in step 2, so no app needs changing again)
 
+## ✅ To-do next time (Darren, 28 Nov: "leave as a to-do list")
+
+1. **Lock all devices** (plan 11d). The token already checks `lockAllAt`, so only these are left:
+   - Settings button "Lock all devices" → writes `lockAllAt` into passport.json → Drive
+   - Each app pulls passport.json when it opens (online) and locks if its token is older
+   - Back in = Google sign-in + passcode (not fingerprint)
+   - Optional: "Change your passcode too?"
+   - "Open" apps should lock too after Lock all
+2. **TaskNotes Secrets** has its own passcode box → may still pop up saved passwords. Use the number pad there too
+3. **WMM fingerprint bug**: phone says "No passkeys available" when this device never made the passkey (WMM CLAUDE.md issue list)
+4. **TaskNotes old look** (`/old/`) still has Passport v0.3.3 (old passcode box). Update or retire it
+5. **Food Tracker**: not on Passport yet (theme default = Open)
+
+Note: the lockout is **5 minutes** on the real apps. The 30 seconds seen in testing was pretend mode only.
+
 ## Differences (write here if an app breaks a rule, and why)
 
 - **WMM (Where's My Money Lite, v0.67 live + demo)**
