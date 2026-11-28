@@ -1,6 +1,7 @@
 {
   "name": "[App name]",
   "tagline": "[Tagline] · [Colours]",
+  "security": "locked",
   "button": "Open [App]",
   "drive": "[App]",
   "font": "Inter",

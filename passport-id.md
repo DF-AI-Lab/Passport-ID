@@ -174,7 +174,7 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 
 ## 11. v0.4 plan (not built yet)
 
-### a. Security levels (per app)
+### a. Security levels (per app) ✅ built (v0.4.1)
 
 | Level | What happens | Good for |
 |---|---|---|
@@ -185,7 +185,7 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 - Each app has a **default** level in its `theme.json` (e.g. WMM = 🔴, FT = 🟢)
 - The **user** can change it per app in Passport settings (e.g. Darren's WMM = 🟡)
 
-### b. "Remember me" token
+### b. "Remember me" token ✅ built (v0.4.1)
 
 - After unlocking, the device saves a **token** that lasts **7 days** (fixed)
 - Each time the app opens: token still in date → straight in
@@ -225,7 +225,7 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 ### Build order
 
 1. Number pad ✅ v0.4.0 (lock screen, setup, new passcode, "type your passcode")
-2. Security levels + Remember me token
+2. Security levels + Remember me token ✅ v0.4.1 (Settings → "Ask for passcode": Open | 7 days | Every time)
 3. Lock all devices (add the stamp field to `passport.json` in step 2, so no app needs changing again)
 
 ## Differences (write here if an app breaks a rule, and why)
@@ -280,3 +280,4 @@ How an app adds it: [PASSPORT.md](PASSPORT.md).
 - 28 Nov 2026: v0.4 plan: security levels, Remember me token, Lock all devices, own number pad (mock in `mocks/`)
 - 28 Nov 2026: v0.4.0 built: number pad on every passcode screen (no text box, no saved-password pop-ups). Theme `button` text no longer shown on the lock screen
 - 28 Nov 2026: lockout message reads "Locked: too many wrong tries…". v0.4.0 copied into WMM Lite (v0.76) and TaskNotes (v2.01), both live
+- 28 Nov 2026: v0.4.1 built: security levels. theme.json "security" = default; Settings picker saved in passport.json (`levels`), so every device follows. 7-day token in localStorage `passport-remember-<app>` (email, at, exp), never the hidden key. Lock now / Sign out delete it. Token checks `lockAllAt` ready for Lock all devices. "Open" hides Lock now

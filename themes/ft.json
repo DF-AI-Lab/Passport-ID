@@ -1,6 +1,7 @@
 {
   "name": "Food Tracker",
   "tagline": "Know what's in your fridge.",
+  "security": "open",
   "button": "Open my fridge",
   "drive": "FT",
   "font": "Inter Tight",

@@ -22,4 +22,4 @@ themes/
   wmm.json  ft.json  tasknotes.json  bare.json   ← each app's look
 ```
 
-Version: **0.4.0** (number pad)
+Version: **0.4.1** (security levels)

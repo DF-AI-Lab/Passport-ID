@@ -21,7 +21,7 @@ passport/
 ```
 
 Add at the bottom of the app's `passport/PASSPORT.md`:
-`This app has Passport v0.4.0. Update from DF-AI-Lab/Passport-ID.`
+`This app has Passport v0.4.1. Update from DF-AI-Lab/Passport-ID.`
 
 ---
 
@@ -29,6 +29,14 @@ Add at the bottom of the app's `passport/PASSPORT.md`:
 
 Copy `themes/bare.json` and fill in from the app's current look:
 logo, name, tagline, colours, font, button text, Drive folder name.
+
+**Security level** (v0.4.1): add `"security"` with how often the app asks for the passcode by default:
+- `"open"`: no lock screen (Google sign-in once). Private stuff still asks.
+- `"remember"`: unlock once, stays unlocked on that device for 7 days.
+- `"locked"`: asks every time (the default if missing).
+
+The person can change it per app in Passport settings. Their choice is saved in the passport, so every device follows it.
+Don't add the app's own idle lock or "stay signed in" on top: Passport handles it now.
 Ready-made: `themes/wmm.json`, `themes/ft.json`, `themes/tasknotes.json`.
 
 ---
